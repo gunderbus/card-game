@@ -1,62 +1,48 @@
 import math
 
 
-def splitLine():
-    print(" ")
-    print(" ==================== ")
-    print(" ")
+def split_line():
+    print("\n" + "=" * 20 + "\n")
 
 
-class card:
-    name: str
-    rarity: int
-    exp: float
-    level: int
-    desc: str
-    rarityStr: str
+class Card:
+    def __init__(self, name: str, rarity: int, desc: str):
+        self.name = name
+        self.rarity = rarity
+        self.desc = desc
+        self.level = 1
+        self.exp = 0.0
 
-    def __init__(self, iname: str, irarity: int, idesc: str):
-        self.name = iname
-        self.rarity = irarity
-        self.desc = idesc
-        self.level = 0
-        self.exp = 0
-        self.f = 1
-        self.e = 2.71
+        # Scaling constants
+        self.base_threshold = 10  # Starting EXP needed
+        self.e = 2.718
 
-        match self.rarity:
-            case 1:
-                self.rarityStr = "Common"
+        # Map rarity integers to strings
+        rarity_map = {1: "Common", 2: "Uncommon", 3: "Rare", 4: "Epic", 5: "Legendary"}
+        self.rarity_str = rarity_map.get(rarity, "Unknown")
+        print(f"Created card {self.name} successfully.")
 
-            case 2:
-                self.rarityStr = "Uncommon"
+    def get_data(self):
+        split_line()
+        print(f"Card Name: {self.name}")
+        print(f"Rarity:    {self.rarity_str}")
+        print(f"Level:     {self.level}")
+        print(f"Current EXP: {round(self.exp, 2)}")
+        split_line()
+        print(f"Description: {self.desc}")
+        split_line()
 
-            case 3:
-                self.rarityStr = "Rare"
+    def level_up(self, added_exp: float):
+        self.exp += added_exp
 
-            case 4:
-                self.rarityStr = "Epic"
+        # Calculate threshold based on current level
+        # Example formula: 10 * (e ^ level)
+        threshold = self.base_threshold * (self.e**self.level)
 
-            case 5:
-                self.rarityStr = "Legendary"
+        while self.exp >= threshold:
+            self.exp -= threshold
+            self.level += 1
+            print(f"✨ Level Up! {self.name} reached Level {self.level}!")
 
-        print("Created card " + self.name + " successfully")
-
-    def getData(self):
-        splitLine()
-        print("Card Name: " + self.name)
-        splitLine()
-        print("Rarity: " + self.rarityStr)
-        splitLine()
-        print(self.desc)
-        splitLine()
-        print("Level: " + str(self.level))
-
-    def levelUp(self, exp: int):
-        self.exp += exp
-        i = False
-        while i == False:
-            self.f *= self.e
-
-            if self.exp >= self.f:
-                self.exp -= self.f
+            # Recalculate threshold for the next level
+            threshold = self.base_threshold * (self.e**self.level)
