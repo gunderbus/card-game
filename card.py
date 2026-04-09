@@ -42,7 +42,7 @@ class Card:
         while self.exp >= threshold:
             self.exp -= threshold
             self.level += 1
-            print(f"✨ Level Up! {self.name} reached Level {self.level}!")
+            print(f"Level Up! {self.name} reached Level {self.level}!")
 
             # Recalculate threshold for the next level
             threshold = self.base_threshold * (self.e**self.level)
